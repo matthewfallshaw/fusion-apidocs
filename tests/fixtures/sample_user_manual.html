@@ -1,0 +1,157 @@
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="topic-type" content="reference-adsk">
+    <title>Lorem User Manual</title>
+    <script>
+      // This turns on the display of the copyright notice which is not visible by default.
+      window.onload = function() {
+        copyrightElement = document.getElementById('CopyrightNotice');
+        copyrightElement.style.display = 'block';
+      };
+    </script>
+</head>
+<body>
+<script>
+    function copyCode(language) {
+    // Get the pre element for the specified language.
+    var preElement = document.getElementById(language);
+
+    // Get the text from the element and copy it to the clipboard.
+    var preText = preElement.innerText;
+
+    var isIE = /*@cc_on!@*/false || !!document.documentMode;
+
+    if (isIE)
+    {
+    window.clipboardData.setData('Text', preText);
+    }
+    else
+    {
+    navigator.clipboard.writeText(preText);
+    }
+
+    //alert("Code copied to clipboard");
+    }
+</script>
+    
+<h2 class="api">Lorem Ipsum Manual</h2>
+<p class="api">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
+
+<p class="api">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+
+<div align="center"><img src="../images/lorem1.png" border=0 align="middle" alt="Lorem example"></div>
+<br>
+
+<h3 class="api">Creating Lorem</h3>
+<p class="api">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium. Example code below:</p>
+
+<div>
+    <table width="100%" style="font-size:15">
+        <tr>
+            <td align="right"><button onclick="copyCode('Sample1')" class="copy-code">Copy Code</button></td>
+        </tr>
+    </table>
+<pre class="api-code" id="Sample1">
+<span style="color:blue"># Lorem ipsum sample</span>
+lorem = ui.selectEntity('Select lorem', 'LoremEntities').entity
+    
+<span style="color:blue"># Add ipsum to lorem</span>
+lorem.attributes.add('Lorem-Sample', 'IpsumValue', str(lorem.area))
+</pre>
+</div><br>
+
+<h3 class="api">Getting Existing Lorem</h3>
+<p class="api">At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium:</p>
+
+<h4 class="api">Lorem from Entity</h4>
+<p class="api">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit:</p>
+
+<div>
+    <table width="100%" style="font-size:15">
+        <tr>
+            <td align="right"><button onclick="copyCode('Sample2')" class="copy-code">Copy Code</button></td>
+        </tr>
+    </table>
+<pre class="api-code" id="Sample2">
+<span style="color:blue"># Lorem selected</span>
+selectedLorem = ui.selectEntity('Select lorem', 'LoremEntities').entity
+
+<span style="color:blue"># Get ipsum from lorem</span>
+ipsumAttrib = selectedLorem.attributes.itemByName('Lorem-Sample', 'IpsumValue')
+
+<span style="color:blue"># Display ipsum value</span>
+if ipsumAttrib:
+    ui.messageBox('Ipsum: ' + ipsumAttrib.value + ' units')
+else:
+    ui.messageBox('Lorem does not have ipsum attribute.')
+</pre>
+</div><br>
+
+<h4 class="api">Querying for Lorem</h4>
+<p class="api">Sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt:</p>
+
+<div>
+    <table width="100%" style="font-size:15">
+        <tr>
+            <td align="right"><button onclick="copyCode('Sample3')" class="copy-code">Copy Code</button></td>
+        </tr>
+    </table>
+<pre class="api-code" id="Sample3">
+<span style="color:blue"># Find all lorem attributes</span>
+lorems = design.findAttributes('Lorem-Sample', 'IpsumValue')
+
+<span style="color:blue"># Check results</span>
+if len(lorems) > 0:
+    ui.messageBox(str(len(lorems)) + ' lorem attributes found.')
+else:
+    ui.messageBox('No lorem attributes found.')
+</pre>
+</div><br>
+
+<p class="api">Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet:</p>
+
+<div>
+    <table width="100%" style="font-size:15">
+        <tr>
+            <td align="right"><button onclick="copyCode('Sample4')" class="copy-code">Copy Code</button></td>
+        </tr>
+    </table>
+<pre class="api-code" id="Sample4">
+lorems = design.findAttributes('Lorem-Sample', '')
+</pre>
+</div><br>
+
+<h4 class="api">Python</h4>
+<p class="api">Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis:</p>
+
+<pre class="api-code">
+def processLorem(lorem):
+    return lorem.getData()
+</pre>
+
+<h4 class="api">C++</h4>
+<p class="api">Suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur:</p>
+
+<pre class="api-code">
+std::string processLorem(Ptr&lt;Lorem&gt; lorem) {
+    return lorem-&gt;getData();
+}
+</pre>
+
+<div id="CopyrightNotice" style="display:none;">
+  <hr />
+  <table width="100%" style="font-size:15">
+    <tr>
+      <td align="left">
+        &copy; Copyright 2025 Autodesk, Inc.
+      </td>
+      <td align="right">
+        <a href="mailto:lorem@autodesk.com?subject=Lorem%20Manual">Comment on this page.</a>
+      </td>
+    </tr>
+  </table>
+</div>
+
+</body>
+</html>

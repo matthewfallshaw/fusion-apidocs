@@ -1,0 +1,195 @@
+{
+  "books": [
+    {
+      "id": "Fusion-GetStarted_id",
+      "ttl": "Get Started in Fusion",
+      "ln": null,
+      "children": [
+        {
+          "ln": "/cloudhelp/ENU/Fusion-GetStarted/files/GUID-1C665B4D-7BF7-4FDF-98B0-AA7EE12B5AC2.htm",
+          "children": [],
+          "id": "GUID-1C665B4D-7BF7-4FDF-98B0-AA7EE12B5AC2",
+          "ttl": "New to Fusion"
+        },
+        {
+          "ln": "/cloudhelp/ENU/Fusion-GetStarted/files/GS-YOUR-AUTODESK-ACCOUNT.htm",
+          "children": [],
+          "id": "GS-YOUR-AUTODESK-ACCOUNT",
+          "ttl": "Your Autodesk account and Fusion"
+        },
+        {
+          "ln": "/cloudhelp/ENU/Fusion-GetStarted/files/GS-START-FUSION-AND-WEB-CLIENT.htm",
+          "children": [],
+          "id": "GS-START-FUSION-AND-WEB-CLIENT",
+          "ttl": "Start Fusion and the Fusion web client"
+        }
+      ]
+    },
+    {
+      "id": "Fusion-Import_id",
+      "ttl": "Collaborate with teammates",
+      "ln": null,
+      "children": [
+        {
+          "ln": "/cloudhelp/ENU/Fusion-Import/files/GUID-FA3DE862-9F5F-4DBC-AAF6-F2BD00E48994.htm",
+          "children": [],
+          "id": "GUID-FA3DE862-9F5F-4DBC-AAF6-F2BD00E48994",
+          "ttl": "Work on projects with people in a hub"
+        },
+        {
+          "ln": "/cloudhelp/ENU/Fusion-Import/files/FT-WEB-CLIENT.htm",
+          "children": [
+            {
+              "ln": "/cloudhelp/ENU/Fusion-Import/files/FT-OPEN.htm",
+              "children": [],
+              "id": "FT-OPEN",
+              "ttl": "Open the Fusion web client"
+            },
+            {
+              "ln": "/cloudhelp/ENU/Fusion-Import/files/FT-TEAM-NAVIGATION.htm",
+              "children": [],
+              "id": "FT-TEAM-NAVIGATION",
+              "ttl": "Navigate with the Fusion web client"
+            }
+          ],
+          "id": "FT-WEB-CLIENT",
+          "ttl": "The Fusion web client"
+        },
+        {
+          "ln": "/cloudhelp/ENU/Fusion-Import/files/TPD-DESIGNS.htm",
+          "children": [
+            {
+              "ln": "/cloudhelp/ENU/Fusion-Import/files/TPD-SUPPORTED-FILE-FORMATS.htm",
+              "children": [],
+              "id": "TPD-SUPPORTED-FILE-FORMATS",
+              "ttl": "Supported file formats"
+            },
+            {
+              "ln": "/cloudhelp/ENU/Fusion-Import/files/GUID-517EBB11-D93A-40ED-B4C4-51091EE4CBB1.htm",
+              "children": [],
+              "id": "GUID-517EBB11-D93A-40ED-B4C4-51091EE4CBB1",
+              "ttl": "Upload designs with the Fusion web client"
+            },
+            {
+              "ln": "/cloudhelp/ENU/Fusion-Import/files/GUID-988CAFDA-984B-4428-B457-076F5F662FA8.htm",
+              "children": [],
+              "id": "GUID-988CAFDA-984B-4428-B457-076F5F662FA8",
+              "ttl": "Copy, move, and rename designs in the Fusion web client"
+            },
+            {
+              "ln": "/cloudhelp/ENU/Fusion-Import/files/TPD-DESIGN-MILESTONES.htm",
+              "children": [
+                {
+                  "ln": "/cloudhelp/ENU/Fusion-Import/files/TPD-DESIGN-MS-CREATE.htm",
+                  "children": [],
+                  "id": "TPD-DESIGN-MS-CREATE",
+                  "ttl": "Create milestones and versions"
+                },
+                {
+                  "ln": "/cloudhelp/ENU/Fusion-Import/files/TPD-DESIGN-MS-EDIT.htm",
+                  "children": [],
+                  "id": "TPD-DESIGN-MS-EDIT",
+                  "ttl": "Edit milestones"
+                },
+                {
+                  "ln": "/cloudhelp/ENU/Fusion-Import/files/TPD-DESIGN-MS-CHOOSE.htm",
+                  "children": [],
+                  "id": "TPD-DESIGN-MS-CHOOSE",
+                  "ttl": "Choose milestone"
+                },
+                {
+                  "ln": "/cloudhelp/ENU/Fusion-Import/files/GUID-16B4A3A9-9188-4193-95CD-00371D595EC0.htm",
+                  "children": [],
+                  "id": "GUID-16B4A3A9-9188-4193-95CD-00371D595EC0",
+                  "ttl": "Work with versions in the History dialog"
+                }
+              ],
+              "id": "TPD-DESIGN-MILESTONES",
+              "ttl": "Versioning"
+            },
+            {
+              "ln": "/cloudhelp/ENU/Fusion-Import/files/GUID-AD8E0CEB-AD81-444E-8247-9BD6C742D2A6.htm",
+              "children": [],
+              "id": "GUID-AD8E0CEB-AD81-444E-8247-9BD6C742D2A6",
+              "ttl": "Edit designs"
+            },
+            {
+              "ln": "/cloudhelp/ENU/Fusion-Import/files/GUID-187BB3E4-62E1-4D81-A134-B1BB112A5237.htm",
+              "children": [],
+              "id": "GUID-187BB3E4-62E1-4D81-A134-B1BB112A5237",
+              "ttl": "Export designs from the Fusion web client"
+            },
+            {
+              "ln": "/cloudhelp/ENU/Fusion-Import/files/GUID-1500941F-6EB7-4058-8CD9-7642DEA250E7.htm",
+              "children": [],
+              "id": "GUID-1500941F-6EB7-4058-8CD9-7642DEA250E7",
+              "ttl": "Share designs from the Fusion web client"
+            },
+            {
+              "ln": "/cloudhelp/ENU/Fusion-Import/files/GUID-7BBC3139-A95B-42E7-A917-C7163F8C4F26.htm",
+              "children": [],
+              "id": "GUID-7BBC3139-A95B-42E7-A917-C7163F8C4F26",
+              "ttl": "View designs in the Fusion web client"
+            },
+            {
+              "ln": "/cloudhelp/ENU/Fusion-Import/files/FT-COMPONENT-TAB.htm",
+              "children": [],
+              "id": "FT-COMPONENT-TAB",
+              "ttl": "View design components"
+            },
+            {
+              "ln": "/cloudhelp/ENU/Fusion-Import/files/GUID-E4381719-3245-4A1E-8E35-3B135CAEB533.htm",
+              "children": [],
+              "id": "GUID-E4381719-3245-4A1E-8E35-3B135CAEB533",
+              "ttl": "Review designs in the Fusion web client"
+            },
+            {
+              "ln": "/cloudhelp/ENU/Fusion-Import/files/GUID-B00F6C47-2924-4E36-AFEE-35A3C95AC913.htm",
+              "children": [],
+              "id": "GUID-B00F6C47-2924-4E36-AFEE-35A3C95AC913",
+              "ttl": "Delete data using the Fusion web client"
+            },
+            {
+              "ln": "/cloudhelp/ENU/Fusion-Import/files/TPD-RESTORE-TRASH.htm",
+              "children": [],
+              "id": "TPD-RESTORE-TRASH",
+              "ttl": "Restore data using the Fusion web client"
+            },
+            {
+              "ln": "/cloudhelp/ENU/Fusion-Import/files/TPD-DELETE-FOREVER.htm",
+              "children": [],
+              "id": "TPD-DELETE-FOREVER",
+              "ttl": "Permanently delete data using the Fusion web client"
+            }
+          ],
+          "id": "TPD-DESIGNS",
+          "ttl": "Designs"
+        }
+      ]
+    },
+    {
+      "id": "GUID-C1545D80-D804-4CF3-886D-9B5C54B2D7A2",
+      "ttl": "User's Manual",
+      "ln": "manual/index.html",
+      "children": [
+        {
+          "id": "manual-child",
+          "ttl": "Manual Child",
+          "ln": "manual/child.html"
+        }
+      ]
+    },
+    {
+      "id": "ReferenceManualObjects",
+      "ttl": "API Objects",
+      "ln": "reference/index.html",
+      "children": [
+        {
+          "id": "api-child",
+          "ttl": "API Child",
+          "ln": "reference/child.html"
+        }
+      ]
+    }
+  ]
+}

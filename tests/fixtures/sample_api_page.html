@@ -1,0 +1,142 @@
+<html>
+  <head>
+    <META http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="topic-type" content="reference-adsk">
+    <title>Lorem Ipsum API Sample</title>
+    <script>
+          // This turns on the display of the copyright notice which is not visible by default.
+          window.onload = function() {
+          copyrightElement = document.getElementById('CopyrightNotice');
+          copyrightElement.style.display = 'block';
+          };
+        </script>
+    <script>
+          $(function() {
+          $( "#tabs" ).tabs();
+          });
+        </script>
+  </head>
+  <body>
+    <script>
+          function copyCode(language) {
+          // Get the pre element for the specified language.
+          var preElement = document.getElementById(language);
+
+          // Get the text from the element and copy it to the clipboard.
+          var preText = preElement.innerText;
+
+          var isIE = /*@cc_on!@*/false || !!document.documentMode;
+
+          if (isIE)
+          {
+            window.clipboardData.setData('Text', preText);
+          }
+          else
+          {
+            navigator.clipboard.writeText(preText);
+          }
+
+          //alert("Code copied to clipboard");
+          }
+        </script>
+    <h1 class="api">Lorem Ipsum API Sample</h1>
+    <h2 class="api">Description</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.</p>
+    
+    <h2 class="api">Code Samples</h2>
+    <div id="tabs">
+      <ul>
+        <li><a href="#Python">Python</a></li>
+        <li><a href="#C++">C++</a></li>
+      </ul>
+      <div id="Python" class="api-code">
+        <table width="100%" style="font-size:15">
+          <tr>
+            <td align="right"><button onclick="copyCode('Python_code')" class="copy-code">Copy Code</button></td>
+          </tr>
+        </table>
+        <pre class="api-code" id="Python_code">import lorem.ipsum
+
+def ipsum_function(param):
+    result = param.getData()
+    if result:
+        lorem_info = "Lorem: %.6f, %.6f, %.6f\n" % (result.x, result.y, result.z)
+        lorem_info += "Ipsum: %.6f\n" % result.radius
+        return lorem_info
+
+def run(context):
+    try:
+        app = lorem.Application.get()
+        ui = app.userInterface
+        
+        entity = ui.selectEntity("Select lorem", "LoremEntities")
+        
+        if isinstance(entity.geometry, lorem.Ipsum3D):
+            info = ipsum_function(entity.geometry)
+            ui.messageBox(info, "Lorem Info")
+    except:
+        ui.messageBox('Failed to process lorem ipsum')</pre>
+      </div>
+      <div id="C++" class="api-code">
+        <table width="100%" style="font-size:15">
+          <tr>
+            <td align="right"><button onclick="copyCode('C++_code')" class="copy-code">Copy Code</button></td>
+          </tr>
+        </table>
+        <pre class="api-code" id="C++_code">#include &lt;Lorem/Application.h&gt;
+#include &lt;Ipsum/Geometry.h&gt;
+
+using namespace lorem::ipsum;
+
+Ptr&lt;UserInterface&gt; ui;
+
+std::string getLoremInfo(Ptr&lt;Lorem3D&gt; loremGeom)
+{
+    std::string info;
+    if (!loremGeom)
+        return info;
+
+    Ptr&lt;Point3D&gt; center;
+    double radius = 0.0;
+    bool result = loremGeom-&gt;getData(center, radius);
+    
+    std::stringstream ss;
+    ss &lt;&lt; "Lorem: " &lt;&lt; center-&gt;x() &lt;&lt; ", " &lt;&lt; center-&gt;y() &lt;&lt; "\n";
+    ss &lt;&lt; "Ipsum: " &lt;&lt; radius &lt;&lt; "\n";
+    
+    return ss.str();
+}
+
+extern "C" bool run(const char* context)
+{
+    Ptr&lt;Application&gt; app = Application::get();
+    if (!app)
+        return false;
+
+    ui = app-&gt;userInterface();
+    if (!ui)
+        return false;
+
+    Ptr&lt;Selection&gt; selection = ui-&gt;selectEntity("Select lorem", "LoremEntities");
+    if (Ptr&lt;Lorem3D&gt; loremGeom = selection-&gt;entity()-&gt;geometry()) {
+        std::string info = getLoremInfo(loremGeom);
+        ui-&gt;messageBox(info, "Lorem Info");
+    }
+
+    return true;
+}</pre>
+      </div>
+    </div>
+    <br><br>
+    <div id="CopyrightNotice" style="display:none;">
+      <hr>
+      <table width="100%" style="font-size:15">
+        <tr>
+          <td align="left">© Copyright 2025 Autodesk, Inc.</td>
+          <td align="right"><a href="mailto:example@autodesk.com?subject=Lorem%20API%20Help">Comment on this page.</a></td>
+        </tr>
+      </table>
+    </div>
+  </body>
+</html>
