@@ -34,3 +34,20 @@ This tool solves that problem by:
 ## Usage
 
 Run `fusion-apidocs --help` for usage information.
+
+```bash
+fusion-apidocs reference                       # list every API object
+fusion-apidocs show FilletEdgeSetInputs        # an object's page
+fusion-apidocs show FilletEdgeSetInputs.count  # a member's page (or FilletEdgeSetInputs_count)
+fusion-apidocs show drawing.Arc                # qualify names that exist in several namespaces
+fusion-apidocs show GUID-BB0FE998-ED8A-40F3-AD64-409A6E9E2D82
+fusion-apidocs list "Design (core & fusion)"   # nodes without an id can be named by title
+```
+
+`show` and `list` take a node id, an API name (optionally prefixed `adsk.fusion.` or `fusion.`), or a page title; titles in the Fusion API book win over the user docs. If a lookup finds nothing and the cached docs index is over an hour old, it is re-downloaded and the lookup retried.
+
+## Development
+
+```bash
+uv run --extra dev pytest
+```

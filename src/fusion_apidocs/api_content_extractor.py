@@ -15,7 +15,10 @@ from bs4 import BeautifulSoup, Tag
 
 
 def extract_content(url: str, language: str = 'python') -> str:
-    """Fetch HTML documentation and convert to clean markdown."""
+    """Fetch HTML documentation and convert to clean markdown.
+
+    Raises requests.RequestException if the page can't be fetched.
+    """
 
     try:
         # Handle local file URLs for testing
@@ -169,8 +172,9 @@ def extract_content(url: str, language: str = 'python') -> str:
 
         return markdown_content.strip()
 
-    except requests.RequestException as e:
-        return f"Error fetching documentation: {e}\nURL: {url}"
+    except requests.RequestException:
+        # Callers need to tell "no such page" (e.g. a mistyped member) from content.
+        raise
     except Exception as e:
         return f"Error processing documentation: {e}\nURL: {url}"
 

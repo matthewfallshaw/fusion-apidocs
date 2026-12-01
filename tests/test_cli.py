@@ -7,6 +7,7 @@ from typing import Any, Dict, Generator
 from unittest.mock import patch
 
 import pytest
+import requests
 
 from fusion_apidocs.cli import main
 
@@ -64,11 +65,10 @@ class TestCLIShowCommand:
         captured = capsys.readouterr()
         assert "User's Manual content" in captured.out
         assert "Related Documentation" in captured.out
-        assert "manual-child" in captured.out
-        assert "Manual Child" in captured.out
+        assert "GUID-D93DF10F-4209-4073-A2A0-4FA8788C8709\tBasic Concepts of Fusion's API" in captured.out
 
     @patch('fusion_apidocs.cli.extract_content')
-    @patch('sys.argv', ['fusion-apidocs', '--show-urls', 'show', 'ReferenceManualObjects'])
+    @patch('sys.argv', ['fusion-apidocs', '--show-urls', 'show', 'Fusion API Reference Manual'])
     def test_show_command_with_children_and_urls(self, mock_extract: Any, mock_cache_location: Any, capsys: Any) -> None:
         """Test show command with children and URLs enabled."""
         mock_extract.return_value = "API Objects content"
@@ -79,7 +79,7 @@ class TestCLIShowCommand:
         captured = capsys.readouterr()
         assert "API Objects content" in captured.out
         assert "Related Documentation" in captured.out
-        assert "https://help.autodesk.com/reference/child.html" in captured.out
+        assert "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/Index.htm" in captured.out
 
     @patch('sys.argv', ['fusion-apidocs', 'show', 'nonexistent-node'])
     def test_show_command_node_not_found(self, mock_cache_location: Any, capsys: Any) -> None:
@@ -91,7 +91,7 @@ class TestCLIShowCommand:
         assert "Node not found: nonexistent-node" in captured.err
 
     @patch('fusion_apidocs.cli.extract_content')
-    @patch('sys.argv', ['fusion-apidocs', '--language', 'cpp', 'show', 'ReferenceManualObjects'])
+    @patch('sys.argv', ['fusion-apidocs', '--language', 'cpp', 'show', 'FilletEdgeSetInputs'])
     def test_show_command_with_cpp_language(self, mock_extract: Any, mock_cache_location: Any, capsys: Any) -> None:
         """Test show command with C++ language option."""
         mock_extract.return_value = "C++ API Objects content"
@@ -107,6 +107,38 @@ class TestCLIShowCommand:
         captured = capsys.readouterr()
         assert "C++ API Objects content" in captured.out
 
+    @patch('fusion_apidocs.cli.extract_content')
+    @patch('sys.argv', ['fusion-apidocs', 'show', 'FilletEdgeSetInputs.count'])
+    def test_show_member(self, mock_extract: Any, mock_cache_location: Any, capsys: Any) -> None:
+        """Member pages aren't in the toctree; their URL is derived from the object's."""
+        mock_extract.return_value = "count content"
+
+        assert main() == 0
+        assert mock_extract.call_args[0][0] == (
+            "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/"
+            "fusion_FilletEdgeSetInputs_count.htm")
+
+    @patch('fusion_apidocs.cli.extract_content')
+    @patch('sys.argv', ['fusion-apidocs', 'show', 'FilletEdgeSetInputs.bogus'])
+    def test_show_missing_member(self, mock_extract: Any, mock_cache_location: Any, capsys: Any) -> None:
+        """A 404 (e.g. a mistyped member) is reported, not printed as content."""
+        response = requests.Response()
+        response.status_code = 404
+        mock_extract.side_effect = requests.HTTPError(response=response)
+
+        assert main() == 1
+        captured = capsys.readouterr()
+        assert "Page not found (HTTP 404)" in captured.err
+        assert "fusion_FilletEdgeSetInputs_bogus.htm" in captured.err
+        assert captured.out == ""
+
+    @patch('sys.argv', ['fusion-apidocs', 'show', 'Arc'])
+    def test_show_ambiguous_name(self, mock_cache_location: Any, capsys: Any) -> None:
+        """A name in several namespaces lists the qualified alternatives."""
+        assert main() == 1
+        captured = capsys.readouterr()
+        assert "drawing.Arc" in captured.err and "electron.Arc" in captured.err
+
 
 class TestCLIListCommand:
     """Test the list command functionality."""
@@ -118,8 +150,7 @@ class TestCLIListCommand:
 
         assert result == 0
         captured = capsys.readouterr()
-        assert "manual-child" in captured.out
-        assert "Manual Child" in captured.out
+        assert "Basic Concepts of Fusion's API" in captured.out
 
     @patch('sys.argv', ['fusion-apidocs', 'list', 'nonexistent-node'])
     def test_list_command_no_children(self, mock_cache_location: Any, capsys: Any) -> None:
@@ -143,8 +174,7 @@ class TestCLIRootCommand:
         captured = capsys.readouterr()
         # Should show books from fixture
         assert "Get Started in Fusion" in captured.out
-        assert "User's Manual" in captured.out
-        assert "API Objects" in captured.out
+        assert "Programming Interface" in captured.out
 
     @patch('sys.argv', ['fusion-apidocs', '-v'])
     def test_root_command_with_headers(self, mock_cache_location: Any, capsys: Any) -> None:
@@ -166,18 +196,24 @@ class TestCLIShortcuts:
 
         assert result == 0
         captured = capsys.readouterr()
-        assert "manual-child" in captured.out
-        assert "Manual Child" in captured.out
+        assert "Basic Concepts of Fusion's API" in captured.out
 
     @patch('sys.argv', ['fusion-apidocs', 'reference'])
     def test_reference_shortcut(self, mock_cache_location: Any, capsys: Any) -> None:
-        """Test reference shortcut command."""
+        """reference lists API objects across categories, not the category nodes."""
         result = main()
 
         assert result == 0
-        captured = capsys.readouterr()
-        assert "api-child" in captured.out
-        assert "API Child" in captured.out
+        lines = capsys.readouterr().out.splitlines()
+        assert "GUID-BB0FE998-ED8A-40F3-AD64-409A6E9E2D82\tFilletEdgeSetInputs" in lines
+        assert "GUID-553CCB10-53E5-4249-90E3-66761485189C\tArc 🧪" in lines
+        assert not any(line.startswith("\t") for line in lines)  # no id-less categories
+        assert not any("\tIndex" in line for line in lines)
+
+    @patch('sys.argv', ['fusion-apidocs', 'examples'])
+    def test_examples_shortcut(self, mock_cache_location: Any, capsys: Any) -> None:
+        assert main() == 0
+        assert "Modeling\tModeling" in capsys.readouterr().out
 
 
 class TestCLIUpdateCommand:

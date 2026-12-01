@@ -2,10 +2,13 @@
 """Fusion 360 API documentation navigator CLI."""
 
 import argparse
+import os
 import sys
 
+import requests
+
 from .api_content_extractor import extract_content
-from .core import DocumentationCache, DocumentationNavigator
+from .core import AmbiguousNameError, DocumentationCache, DocumentationNavigator
 
 
 def main() -> int:
@@ -26,11 +29,13 @@ def main() -> int:
 
     # List command
     list_parser = subparsers.add_parser('list', help='List children of the specified node')
-    list_parser.add_argument('node_id', help='Node ID to list children of')
+    list_parser.add_argument('node_id', help='Node ID or title to list children of')
 
     # Show command
     show_parser = subparsers.add_parser('show', help='Show documentation content for node')
-    show_parser.add_argument('node_id', help='Node ID to show content for')
+    show_parser.add_argument(
+        'node_id',
+        help='Node ID, API name (Object, Object.member, fusion.Object), or page title')
 
     # Update command
     subparsers.add_parser('update', help='Update documentation (always downloads)')
@@ -71,7 +76,7 @@ def main() -> int:
 
         elif args.command == 'show':
             # Show content for specified node
-            node = navigator.find_node_by_id(args.node_id)
+            node = navigator.resolve(args.node_id)
             if node is None:
                 print(f"Node not found: {args.node_id}", file=sys.stderr)
                 return 1
@@ -83,7 +88,13 @@ def main() -> int:
             full_url = node.full_url(navigator.base_url)
             if args.show_urls:
                 print(f"URL: {full_url}\n\n")
-            content = extract_content(full_url, args.language)
+            try:
+                content = extract_content(full_url, args.language)
+            except requests.HTTPError as e:
+                if e.response is not None and e.response.status_code == 404:
+                    print(f"Page not found (HTTP 404): {full_url}", file=sys.stderr)
+                    return 1
+                raise
             print(content)
 
             # If node has children, list them at the end
@@ -94,11 +105,10 @@ def main() -> int:
 
         elif args.command == 'reference':
             # Shortcut to list API objects
-            node = navigator.get_shortcut('reference')
-            if node is None:
+            nodes = [obj.node for obj in navigator.api_objects()]
+            if not nodes:
                 print("Reference node not found", file=sys.stderr)
                 return 1
-            nodes = node.children
             output = navigator.format_output(nodes, args.show_urls, args.verbose)
             print(output)
 
@@ -128,8 +138,16 @@ def main() -> int:
 
         return 0
 
+    except AmbiguousNameError as e:
+        print(str(e), file=sys.stderr)
+        return 1
     except KeyboardInterrupt:
         return 130
+    except BrokenPipeError:
+        # Reader (e.g. `head`) closed the pipe. Point stdout at devnull so the
+        # interpreter's exit-time flush doesn't raise again (see Python's signal docs).
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 1
     except Exception as e:
         print(f"Error: {e}", file=sys.stderr)
         return 1

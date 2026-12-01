@@ -168,26 +168,206 @@
       ]
     },
     {
-      "id": "GUID-C1545D80-D804-4CF3-886D-9B5C54B2D7A2",
-      "ttl": "User's Manual",
-      "ln": "manual/index.html",
+      "ln": null,
+      "id": "Fusion-Model_id",
+      "ttl": "Design: Solid",
       "children": [
         {
-          "id": "manual-child",
-          "ttl": "Manual Child",
-          "ln": "manual/child.html"
+          "ln": "/cloudhelp/ENU/Fusion-Model/files/SLD-MODIFY-SOLID-BODY.htm",
+          "id": "SLD-MODIFY-SOLID-BODY",
+          "ttl": "Modify solids",
+          "children": [
+            {
+              "ln": "/cloudhelp/ENU/Fusion-Model/files/SLD-REF-FILLET.htm",
+              "id": "SLD-REF-FILLET",
+              "ttl": "Fillet reference",
+              "children": []
+            }
+          ]
         }
       ]
     },
     {
-      "id": "ReferenceManualObjects",
-      "ttl": "API Objects",
-      "ln": "reference/index.html",
+      "ln": "",
+      "id": "GUID-2DB106A5-361A-4A37-AC17-1527E61941C8",
+      "type": "dev",
+      "ttl": "Programming Interface",
       "children": [
         {
-          "id": "api-child",
-          "ttl": "API Child",
-          "ln": "reference/child.html"
+          "ln": "/cloudhelp/ENU/Fusion-360-API/files/WelcomeToSDK_UM.htm",
+          "id": "GUID-A92A4B10-3781-4925-94C6-47DA85A4F65A",
+          "type": "dev",
+          "ttl": "Welcome to the Fusion API",
+          "children": []
+        },
+        {
+          "ln": "/cloudhelp/ENU/Fusion-360-API/files/UserManualIndex_UM.htm",
+          "id": "GUID-C1545D80-D804-4CF3-886D-9B5C54B2D7A2",
+          "type": "dev",
+          "ttl": "Fusion API User's Manual",
+          "children": [
+            {
+              "ln": "/cloudhelp/ENU/Fusion-360-API/files/BasicConcepts_UM.htm",
+              "id": "GUID-D93DF10F-4209-4073-A2A0-4FA8788C8709",
+              "type": "dev",
+              "ttl": "Basic Concepts of Fusion's API",
+              "children": []
+            },
+            {
+              "ln": "/cloudhelp/ENU/Fusion-360-API/files/Attributes_UM.htm",
+              "id": "GUID-BAF017FE-10B8-4612-BDE2-0EF5D4C6F800",
+              "type": "dev",
+              "ttl": "Attributes",
+              "children": []
+            }
+          ]
+        },
+        {
+          "ln": "/cloudhelp/ENU/Fusion-360-API/files/ReferenceManual_UM.htm",
+          "id": "GUID-7B5A90C8-E94C-48DA-B16B-430729B734DC",
+          "type": "dev",
+          "ttl": "Fusion API Reference Manual",
+          "children": [
+            {
+              "ln": "/cloudhelp/ENU/Fusion-360-API/files/Index.htm",
+              "id": "GUID-A587DCD9-42AA-4AD5-AC7C-0E84798CBCB1",
+              "type": "dev",
+              "ttl": "Index",
+              "children": []
+            },
+            {
+              "ln": "",
+              "id": "",
+              "type": "dev",
+              "ttl": "Design (core & fusion)",
+              "children": [
+                {
+                  "ln": "/cloudhelp/ENU/Fusion-360-API/files/core_Application.htm",
+                  "id": "GUID-7209c4c7-bc58-4388-9e20-036410459094",
+                  "type": "dev",
+                  "ttl": "Application",
+                  "children": []
+                },
+                {
+                  "ln": "/cloudhelp/ENU/Fusion-360-API/files/core_Attributes.htm",
+                  "id": "GUID-84864338-D55F-47DF-95C8-53C5B8813DA7",
+                  "type": "dev",
+                  "ttl": "Attributes",
+                  "children": []
+                },
+                {
+                  "ln": "/cloudhelp/ENU/Fusion-360-API/files/fusion_ConfigurationTable.htm",
+                  "id": "GUID-D3032AC7-E47F-42B6-BE66-ADB8F3DCF7A1",
+                  "type": "dev",
+                  "ttl": "ConfigurationTable",
+                  "children": []
+                },
+                {
+                  "ln": "/cloudhelp/ENU/Fusion-360-API/files/fusion_Features.htm",
+                  "id": "GUID-7bfd8596-4584-48b6-8b9b-1ea63e304d34",
+                  "type": "dev",
+                  "ttl": "Features",
+                  "children": []
+                },
+                {
+                  "ln": "/cloudhelp/ENU/Fusion-360-API/files/fusion_FilletEdgeSetInputs.htm",
+                  "id": "GUID-BB0FE998-ED8A-40F3-AD64-409A6E9E2D82",
+                  "type": "dev",
+                  "ttl": "FilletEdgeSetInputs",
+                  "children": []
+                },
+                {
+                  "ln": "/cloudhelp/ENU/Fusion-360-API/files/fusion_FilletFeatureTypes.htm",
+                  "id": "GUID-5831BB92-7D60-4448-902F-C8E340C1891E",
+                  "type": "dev",
+                  "ttl": "FilletFeatureTypes Enum",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "ln": "",
+              "id": "",
+              "type": "dev",
+              "ttl": "Drawing (drawing)",
+              "children": [
+                {
+                  "ln": "/cloudhelp/ENU/Fusion-360-API/files/drawing_Arc.htm",
+                  "id": "GUID-84B3AA90-C213-4940-956B-1896565D8F0B",
+                  "type": "dev",
+                  "ttl": "Arc 🧪",
+                  "children": []
+                },
+                {
+                  "ln": "/cloudhelp/ENU/Fusion-360-API/files/drawing_ConfigurationTable.htm",
+                  "id": "GUID-D4FFB89A-0FEE-4088-94FF-2CD08F218965",
+                  "type": "dev",
+                  "ttl": "ConfigurationTable 🧪",
+                  "children": []
+                },
+                {
+                  "ln": "/cloudhelp/ENU/Fusion-360-API/files/drawing_Drawing.htm",
+                  "id": "GUID-CEC1BA2F-1AA7-4D7D-9C98-410637FEDB1E",
+                  "type": "dev",
+                  "ttl": "Drawing",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "ln": "",
+              "id": "",
+              "type": "dev",
+              "ttl": "Electronics (electron)",
+              "children": [
+                {
+                  "ln": "/cloudhelp/ENU/Fusion-360-API/files/electron_Arc.htm",
+                  "id": "GUID-553CCB10-53E5-4249-90E3-66761485189C",
+                  "type": "dev",
+                  "ttl": "Arc 🧪",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ln": "/cloudhelp/ENU/Fusion-360-API/files/SampleList.htm",
+          "id": "GUID-DE98632B-3DC0-422B-A1C6-8A5A15C99E11",
+          "type": "dev",
+          "ttl": "Sample Programs",
+          "children": [
+            {
+              "ln": "",
+              "id": "Modeling",
+              "type": "dev",
+              "ttl": "Modeling",
+              "children": [
+                {
+                  "ln": "",
+                  "id": "Features",
+                  "type": "dev",
+                  "ttl": "Features",
+                  "children": [
+                    {
+                      "ln": "/cloudhelp/ENU/Fusion-360-API/files/FilletFeatureEditSample_Sample.htm",
+                      "id": "GUID-a4dc7230-60f3-11e5-a4e9-989096c56ffe",
+                      "type": "dev",
+                      "ttl": "Fillet Feature Edit API Sample",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ln": "",
+              "id": "Drawing",
+              "type": "dev",
+              "ttl": "Drawing",
+              "children": []
+            }
+          ]
         }
       ]
     }

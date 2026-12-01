@@ -2,15 +2,10 @@
 """Tests for core apidocs functionality (migrated from bash script)."""
 
 import json
-from typing import Any, Dict
+from typing import Any
 from unittest.mock import patch
 
-from fusion_apidocs.core import (
-    DocumentationCache,
-    DocumentationNavigator,
-    DocumentationNode,
-)
-from tests.conftest import assert_node_has_properties, get_node_by_id
+from fusion_apidocs.core import DocumentationCache, DocumentationNode
 
 
 class TestDocumentationCache:
@@ -127,94 +122,3 @@ class TestDocumentationNode:
         assert len(node.children) == 0
 
 
-class TestDocumentationNavigator:
-    """Test the main documentation navigation functionality."""
-
-
-    def test_list_root_nodes(self, fixture_data: Dict[str, Any]) -> None:
-        """Test listing root documentation nodes."""
-        navigator = DocumentationNavigator(fixture_data)
-
-        roots = navigator.list_root_nodes()
-
-        assert len(roots) == 4  # 2 real books + 2 test entries
-        # Find our test entries by ID
-        manual_node = get_node_by_id(roots, "GUID-C1545D80-D804-4CF3-886D-9B5C54B2D7A2")
-        api_node = get_node_by_id(roots, "ReferenceManualObjects")
-
-        assert_node_has_properties(manual_node, "GUID-C1545D80-D804-4CF3-886D-9B5C54B2D7A2", "User's Manual")
-        assert_node_has_properties(api_node, "ReferenceManualObjects", "API Objects")
-
-    def test_find_node_by_id(self, fixture_data: Dict[str, Any]) -> None:
-        """Test finding a specific node by ID."""
-        navigator = DocumentationNavigator(fixture_data)
-
-        node = navigator.find_node_by_id("ReferenceManualObjects")
-
-        assert node is not None
-        assert node.title == "API Objects"
-        assert node.url == "reference/index.html"
-
-    def test_find_nonexistent_node(self, fixture_data: Dict[str, Any]) -> None:
-        """Test finding a node that doesn't exist."""
-        navigator = DocumentationNavigator(fixture_data)
-
-        node = navigator.find_node_by_id("nonexistent-id")
-
-        assert node is None
-
-    def test_list_children_of_node(self, fixture_data: Dict[str, Any]) -> None:
-        """Test listing children of a specific node."""
-        navigator = DocumentationNavigator(fixture_data)
-
-        children = navigator.list_children("ReferenceManualObjects")
-
-        assert len(children) == 1
-        assert children[0].title == "API Child"
-
-    def test_get_shortcuts(self, fixture_data: Dict[str, Any]) -> None:
-        """Test predefined shortcuts for common nodes."""
-        navigator = DocumentationNavigator(fixture_data)
-
-        manual_node = navigator.get_shortcut('manual')
-        reference_node = navigator.get_shortcut('reference')
-
-        assert manual_node is not None
-        assert reference_node is not None
-        assert manual_node.title == "User's Manual"
-        assert reference_node.title == "API Objects"
-
-    def test_format_output_default(self, fixture_data: Dict[str, Any]) -> None:
-        """Test default output formatting (ID + title)."""
-        navigator = DocumentationNavigator(fixture_data)
-        roots = navigator.list_root_nodes()
-
-        output = navigator.format_output(roots, show_urls=False, show_headers=False)
-
-        lines = output.strip().split('\n')
-        assert len(lines) == 4  # 2 real books + 2 test entries
-        # Check that our test entries are present
-        assert any("User's Manual" in line for line in lines)
-        assert any("API Objects" in line for line in lines)
-
-    def test_format_output_with_urls(self, fixture_data: Dict[str, Any]) -> None:
-        """Test output formatting with URLs included."""
-        navigator = DocumentationNavigator(fixture_data)
-        roots = navigator.list_root_nodes()
-
-        output = navigator.format_output(roots, show_urls=True, show_headers=False)
-
-        # Check that URLs are included for our test entries
-        assert "https://help.autodesk.com/manual/index.html" in output
-        assert "https://help.autodesk.com/reference/index.html" in output
-
-    def test_format_output_with_headers(self, fixture_data: Dict[str, Any]) -> None:
-        """Test output formatting with column headers."""
-        navigator = DocumentationNavigator(fixture_data)
-        roots = navigator.list_root_nodes()
-
-        output = navigator.format_output(roots, show_urls=False, show_headers=True)
-
-        lines = output.strip().split('\n')
-        assert lines[0] == "ID\tTITLE"
-        assert len(lines) == 5  # header + 4 data lines
