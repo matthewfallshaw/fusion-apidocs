@@ -22,6 +22,16 @@ pip install -e ".[dev]"
 
 For more information about `pyproject.toml` configuration, see the [Python Packaging User Guide](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/).
 
+### Use without installing
+
+Run it from a checkout of this repo, from any working directory:
+
+```bash
+uv run --directory path/to/fusion-apidocs fusion-apidocs show Sketch.modelToSketchSpace
+```
+
+This runs the checkout's current source, so a `git pull` takes effect immediately. Don't use `uvx --from path/to/fusion-apidocs` instead: it keeps running the first build it made, even with `--refresh`.
+
 ## Intended Use
 
 Autodesk provides Fusion 360 API documentation as a [CHM file](https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/ExtraFiles/FusionAPI.chm), which is… CHM!? … who?… regardless, it's nearly impossible for language models to access or search programmatically.
