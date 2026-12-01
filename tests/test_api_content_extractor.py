@@ -4,6 +4,9 @@
 from typing import Any
 from unittest.mock import patch
 
+import pytest
+import requests
+
 from fusion_apidocs.api_content_extractor import clean_markdown, extract_content
 
 
@@ -86,6 +89,14 @@ class TestExtractContent:
 
         assert 'Error processing documentation:' in result
         assert 'http://example.com/test' in result
+
+    @patch('fusion_apidocs.api_content_extractor.requests.get')
+    def test_fetch_failure_raises(self, mock_get: Any) -> None:
+        """Fetch failures propagate so callers can tell them from content."""
+        mock_get.side_effect = requests.ConnectionError("offline")
+
+        with pytest.raises(requests.ConnectionError):
+            extract_content('http://example.com/test')
 
     def test_copyright_notice_cleanup(self, api_page_fixture: str) -> None:
         """Test that copyright notices are cleaned up properly."""

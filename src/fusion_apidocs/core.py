@@ -200,7 +200,10 @@ class DocumentationNavigator:
         age = self.cache.age_seconds()
         if age is not None and age < REFRESH_ON_MISS_MIN_AGE_SECONDS:
             return result
-        self._load(self.cache.download_toctree())
+        try:
+            self._load(self.cache.download_toctree())
+        except requests.RequestException:
+            return result  # offline: report the miss, not the network error
         return lookup()
 
     def update_cache(self) -> Dict[str, Any]:
@@ -275,25 +278,34 @@ class DocumentationNavigator:
         tokens = re.split(r'[._]', query.strip())
         if len(tokens) > 1 and tokens[0].lower() == 'adsk':
             tokens = tokens[1:]
+        if not all(re.fullmatch(r'\w+', t) for t in tokens):
+            return None
         objects = self.api_objects()
-        namespace: Optional[str] = None
-        if len(tokens) > 1 and tokens[0].lower() in {o.namespace for o in objects}:
-            namespace = tokens.pop(0).lower()
-        if len(tokens) not in (1, 2) or not all(re.fullmatch(r'\w+', t) for t in tokens):
-            return None
 
-        name = tokens[0].lower()
-        candidates = [o for o in objects
-                      if o.name.lower() == name and namespace in (None, o.namespace)]
-        if not candidates:
-            return None
-        if len(candidates) > 1:
-            raise AmbiguousNameError(query, candidates)
+        # Some objects share a namespace's name (cam.CAM, drawing.Drawing). Namespaces
+        # are lowercase and objects capitalised, so 'drawing.Sheets' is qualified but
+        # 'Drawing.sheets' is a member; a lowercase reading that finds nothing falls back.
+        readings: List[Tuple[Optional[str], List[str]]] = []
+        if len(tokens) > 1 and tokens[0] in {o.namespace for o in objects}:
+            readings.append((tokens[0], tokens[1:]))
+        readings.append((None, tokens))
 
-        obj = candidates[0]
-        if len(tokens) == 1:
+        for namespace, rest in readings:
+            if len(rest) not in (1, 2):
+                continue
+            candidates = [o for o in objects if o.name.lower() == rest[0].lower()
+                          and namespace in (None, o.namespace)]
+            if len(candidates) > 1:
+                raise AmbiguousNameError(query, candidates)
+            if candidates:
+                return self._object_or_member(candidates[0], rest[1:])
+        return None
+
+    @staticmethod
+    def _object_or_member(obj: ApiObject, member_tokens: List[str]) -> DocumentationNode:
+        if not member_tokens:
             return obj.node
-        member = tokens[1]
+        member = member_tokens[0]
         return DocumentationNode(
             id=f"{obj.qualified_name}.{member}",
             title=f"{obj.name}.{member}",

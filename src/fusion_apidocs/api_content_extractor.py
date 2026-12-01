@@ -213,8 +213,11 @@ def main() -> None:
         print(f"Error: Invalid language '{language}'. Use 'python' or 'cpp'", file=sys.stderr)
         sys.exit(1)
 
-    # Extract and print content
-    content = extract_content(url, language)
+    try:
+        content = extract_content(url, language)
+    except requests.RequestException as e:
+        print(f"Error fetching documentation: {e}\nURL: {url}", file=sys.stderr)
+        sys.exit(1)
     print(content)
 
 if __name__ == '__main__':

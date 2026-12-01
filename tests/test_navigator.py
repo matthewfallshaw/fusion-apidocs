@@ -9,6 +9,7 @@ from typing import Any, Dict
 from unittest.mock import patch
 
 import pytest
+import requests
 
 from fusion_apidocs.core import (
     AmbiguousNameError,
@@ -173,6 +174,21 @@ class TestApiObjects:
 
         assert node is not None and node.url.endswith('drawing_Drawing.htm')
 
+    @pytest.mark.parametrize('query, url', [
+        ('Drawing.name', 'drawing_Drawing_name.htm'),
+        ('Drawing_name', 'drawing_Drawing_name.htm'),
+        ('drawing.Drawing', 'drawing_Drawing.htm'),
+        ('drawing.Drawing.name', 'drawing_Drawing_name.htm'),
+        # 'Arc' is an object in drawing; capitalised 'Drawing' still means the object
+        ('Drawing.arc', 'drawing_Drawing_arc.htm'),
+        ('drawing.arc', 'drawing_Arc.htm'),
+    ])
+    def test_object_named_like_its_namespace(self, fixture_data: Dict[str, Any],
+                                             query: str, url: str) -> None:
+        node = DocumentationNavigator(fixture_data).resolve(query)
+
+        assert node is not None and node.url == API_BASE + url
+
     def test_ambiguous_name_is_an_error(self, fixture_data: Dict[str, Any]) -> None:
         with pytest.raises(AmbiguousNameError) as excinfo:
             DocumentationNavigator(fixture_data).resolve('Arc')
@@ -233,6 +249,13 @@ class TestRefreshOnMiss:
 
         download.assert_called_once()
         assert node is not None and node.id == FILLET_INPUTS_GUID
+
+    def test_miss_while_offline_is_a_miss(self, tmp_path: Any, fixture_data: Dict[str, Any]) -> None:
+        navigator = self._navigator_with_cache(tmp_path, fixture_data, 86400)
+
+        with patch.object(DocumentationCache, 'download_toctree',
+                          side_effect=requests.ConnectionError('offline')):
+            assert navigator.resolve('nonexistent') is None
 
     def test_miss_on_new_cache_does_not_refresh(self, tmp_path: Any,
                                                 fixture_data: Dict[str, Any]) -> None:
